@@ -104,7 +104,7 @@ class NavBarPage extends StatefulWidget {
 
 /// This is the private State class that goes with NavBarPage.
 class _NavBarPageState extends State<NavBarPage> {
-  String _currentPageName = 'Pedidos';
+  String _currentPageName = 'HomePage';
   late Widget? _currentPage;
 
   @override
@@ -117,8 +117,9 @@ class _NavBarPageState extends State<NavBarPage> {
   @override
   Widget build(BuildContext context) {
     final tabs = {
-      'Pedidos': PedidosWidget(),
       'HomePage': HomePageWidget(),
+      'Pesquisa': PesquisaWidget(),
+      'Pedidos': PedidosWidget(),
       'Perfil': PerfilWidget(),
     };
     final currentIndex = tabs.keys.toList().indexOf(_currentPageName);
@@ -141,7 +142,7 @@ class _NavBarPageState extends State<NavBarPage> {
         items: <BottomNavigationBarItem>[
           BottomNavigationBarItem(
             icon: Icon(
-              Icons.receipt,
+              Icons.home_rounded,
               size: 24.0,
             ),
             label: 'Home',
@@ -149,7 +150,15 @@ class _NavBarPageState extends State<NavBarPage> {
           ),
           BottomNavigationBarItem(
             icon: Icon(
-              Icons.home_rounded,
+              Icons.search_rounded,
+              size: 24.0,
+            ),
+            label: 'Pesquisa',
+            tooltip: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(
+              Icons.receipt,
               size: 24.0,
             ),
             label: 'Home',

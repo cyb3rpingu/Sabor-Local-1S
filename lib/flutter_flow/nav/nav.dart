@@ -111,7 +111,36 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: CriarContaWidget.routeName,
           path: CriarContaWidget.routePath,
           builder: (context, params) => CriarContaWidget(),
-        )
+        ),
+        FFRoute(
+          name: EntradasWidget.routeName,
+          path: EntradasWidget.routePath,
+          builder: (context, params) => EntradasWidget(),
+        ),
+        FFRoute(
+          name: PrincipalWidget.routeName,
+          path: PrincipalWidget.routePath,
+          builder: (context, params) => PrincipalWidget(),
+        ),
+        FFRoute(
+          name: SobremesasWidget.routeName,
+          path: SobremesasWidget.routePath,
+          builder: (context, params) => SobremesasWidget(),
+        ),
+        FFRoute(
+          name: BebidasWidget.routeName,
+          path: BebidasWidget.routePath,
+          builder: (context, params) => BebidasWidget(),
+        ),
+        FFRoute(
+            name: PesquisaWidget.routeName,
+            path: PesquisaWidget.routePath,
+            builder: (context, params) => params.isEmpty
+                ? NavBarPage(initialPage: 'Pesquisa')
+                : NavBarPage(
+                    initialPage: 'Pesquisa',
+                    page: PesquisaWidget(),
+                  ))
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
 
